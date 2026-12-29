@@ -305,46 +305,401 @@ export function buildDemoTutorResponse(
     };
   }
 
-  // Generic intelligent fallback in demo mode
+  // Photosynthesis / plants / sunlight
+  if (
+    q.includes("photosynthesis") ||
+    q.includes("chlorophyll") ||
+    q.includes("sunlight") ||
+    q.includes("కిరణజన్య") ||
+    (q.includes("plant") && (q.includes("food") || q.includes("leaf") || q.includes("leaves")))
+  ) {
+    const isTe = language === "te";
+    return {
+      mode: "demo",
+      language,
+      subject: isTe ? "జీవశాస్త్రం (Biology)" : "Science (Biology)",
+      topic: isTe ? "కిరణజన్య సంయోగక్రియ (Photosynthesis)" : "Photosynthesis & Plant Nutrition",
+      originalQuestion: question,
+      understandingQuestion: isTe
+        ? "మొక్కలు సూర్యరశ్మిని ఉపయోగించి తమ ఆహారాన్ని ఎలా తయారు చేసుకుంటాయో మీరు అర్థం చేసుకోవాలనుకుంటున్నారు."
+        : "You want to understand how plants use sunlight, water, and carbon dioxide to make their own food.",
+      prerequisites: [
+        {
+          id: "pre-inputs",
+          concept: isTe ? "మొక్కకు అవసరమైన పదార్థాలు" : "Raw Materials for Plant Food",
+          description: isTe
+            ? "నీరు (వేర్ల ద్వారా), కార్బన్ డయాక్సైడ్ (ఆకుల ద్వారా), మరియు సూర్యరశ్మి."
+            : "Water from roots, carbon dioxide from air (stomata), and energy from sunlight.",
+          level: "foundational",
+          status: "unassessed",
+        },
+        {
+          id: "pre-chloro",
+          concept: isTe ? "క్లోరోఫిల్ పాత్ర" : "Role of Chlorophyll",
+          description: isTe
+            ? "ఆకులలోని ఆకుపచ్చ వర్ణద్రవ్యం సూర్యకాంతిని శోషించుకోవడం."
+            : "The green pigment in leaves that traps light energy.",
+          level: "intermediate",
+          status: "unassessed",
+          dependsOn: ["pre-inputs"],
+        },
+        {
+          id: "target-photo",
+          concept: isTe ? "గ్లూకోజ్ & ఆక్సిజన్ ఉత్పత్తి" : "Glucose & Oxygen Production",
+          description: isTe
+            ? "కాంతి శక్తిని రసాయన శక్తిగా (గ్లూకోజ్) మార్చడం."
+            : "Converting light energy into sugar (glucose) and releasing oxygen.",
+          level: "target",
+          status: "unassessed",
+          dependsOn: ["pre-chloro"],
+        },
+      ],
+      knowledgeCheck: {
+        conceptId: "pre-inputs",
+        concept: isTe ? "మొక్కకు అవసరమైన పదార్థాలు" : "Raw Materials for Plant Food",
+        question: isTe
+          ? "కిరణజన్య సంయోగక్రియలో మొక్కలు గాలి నుండి ఏ వాయువును తీసుకుంటాయి?"
+          : "Which gas do plants take in from the air through tiny leaf pores (stomata) to make food?",
+        options: isTe
+          ? ["ఆక్సిజన్", "కార్బన్ డయాక్సైడ్", "నత్రజని", "ఇంకా ఖచ్చితంగా తెలియదు"]
+          : ["Oxygen", "Carbon dioxide", "Nitrogen", "Not sure yet"],
+        whyAsked: isTe
+          ? "ఆహార తయారీకి మొక్కకు ఏయే పదార్థాలు కావాలో తెలుసుకోవడానికి ఈ ప్రాథమిక ప్రశ్న అడిగాము."
+          : "Understanding the input gas helps us see how sunlight powers the chemical reaction inside the leaf.",
+      },
+      gapAnalysis: {
+        status: "awaiting_evidence",
+        identifiedGap: null,
+        evidenceNote: isTe
+          ? "మీ జవాబు ఆధారంగా మాత్రమే మీ అవగాహనను అంచనా వేస్తాము."
+          : "Waiting for your answer before identifying any knowledge gap.",
+      },
+      missingConceptLesson: {
+        title: isTe ? "ఆకు ఒక సౌర వంటశాల (Solar Kitchen)" : "Think of a Leaf as a Solar Kitchen",
+        simpleExplanation: isTe
+          ? "వంట చేయడానికి మనకు పదార్థాలు (నీరు, కార్బన్ డయాక్సైడ్) మరియు వేడి (సూర్యరశ్మి) కావాలి. ఆకులోని క్లోరోఫిల్ సూర్యరశ్మిని పట్టుకుని గ్లూకోజ్ తయారు చేస్తుంది."
+          : "Just like a kitchen needs ingredients (water + carbon dioxide) and heat to cook, a leaf uses chlorophyll to capture sunlight as its energy source to cook glucose.",
+        analogy: isTe
+          ? "క్లోరోఫిల్ ఒక సోలార్ ప్యానెల్ లాగా పనిచేస్తుంది!"
+          : "Chlorophyll acts like a solar panel that turns sunlight into usable energy for the plant.",
+        keyTakeaway: isTe
+          ? "కార్బన్ డయాక్సైడ్ + నీరు + సూర్యరశ్మి → గ్లూకోజ్ + ఆక్సిజన్."
+          : "6CO₂ + 6H₂O + Sunlight → Glucose (food) + 6O₂ (oxygen).",
+      },
+      originalQuestionSolution: {
+        stepByStep: isTe
+          ? [
+              "వేర్లు నేల నుండి నీటిని శోషిస్తాయి.",
+              "ఆకులలోని స్టొమాటా ద్వారా కార్బన్ డయాక్సైడ్ లోపలికి వెళ్తుంది.",
+              "క్లోరోఫిల్ సూర్యరశ్మి శక్తిని పట్టుకుంటుంది.",
+              "ఆ శక్తితో నీరు, CO₂ కలిసి గ్లూకోజ్ (ఆహారం) మరియు ఆక్సిజన్ ఏర్పడతాయి.",
+            ]
+          : [
+              "Roots absorb water and carry it up to the leaves.",
+              "Leaves take in carbon dioxide from the air through stomata.",
+              "Chlorophyll absorbs sunlight energy.",
+              "The plant uses that energy to convert water and CO₂ into glucose (food) and releases oxygen.",
+            ],
+        finalAnswer: isTe
+          ? "సూర్యరశ్మి శక్తితో మొక్కలు CO₂ మరియు నీటిని గ్లూకోజ్‌గా మారుస్తాయి."
+          : "Photosynthesis uses sunlight energy (trapped by chlorophyll) to turn CO₂ and water into glucose and oxygen.",
+        summary: isTe
+          ? "సూర్యరశ్మి లేకపోతే ఆహార తయారీకి కావలసిన శక్తి మొక్కకు లభించదు."
+          : "Without sunlight, the plant has no energy to drive the food-making reaction.",
+      },
+      practiceQuestion: {
+        id: "prac-photo-1",
+        question: isTe
+          ? "కిరణజన్య సంయోగక్రియలో మొక్కలు బయటకు విడుదల చేసే వాయువు ఏది?"
+          : "Which gas is released by plants as a by-product during photosynthesis?",
+        hint: isTe ? "మనం శ్వాస తీసుకోవడానికి ఉపయోగించే వాయువు." : "It is the gas humans and animals breathe in.",
+        expectedAnswer: isTe ? "ఆక్సిజన్ (Oxygen)" : "Oxygen",
+        difficulty: "easy",
+      },
+      spokenSummary: isTe
+        ? "మొక్కలు సూర్యరశ్మితో ఆహారం ఎలా తయారు చేసుకుంటాయో తెలుసుకుందాం. ముందుగా: మొక్కలు గాలి నుండి ఏ వాయువును తీసుకుంటాయో చెప్పండి?"
+        : "Let's explore how plants make food using sunlight. First, which gas do plants take in from the air through their leaves?",
+    };
+  }
+
+  // Pythagoras / Right triangle
+  if (
+    q.includes("pythagor") ||
+    q.includes("hypotenuse") ||
+    q.includes("right triangle") ||
+    q.includes("పైథాగరస్")
+  ) {
+    const isTe = language === "te";
+    return {
+      mode: "demo",
+      language,
+      subject: isTe ? "గణితం (Geometry)" : "Mathematics (Geometry)",
+      topic: isTe ? "పైథాగరస్ సిద్ధాంతం" : "Pythagorean Theorem",
+      originalQuestion: question,
+      understandingQuestion: isTe
+        ? "లంబకోణ త్రిభుజంలో భుజాల మధ్య సంబంధం (a² + b² = c²) ఎలా పనిచేస్తుందో మీరు అర్థం చేసుకోవాలనుకుంటున్నారు."
+        : "You want to understand why a² + b² = c² holds for right-angled triangles and how to use it.",
+      prerequisites: [
+        {
+          id: "pre-right",
+          concept: isTe ? "లంబకోణ త్రిభుజం & కర్ణం" : "Right Angle & Hypotenuse",
+          description: isTe
+            ? "90° కోణానికి ఎదురుగా ఉండే అతి పొడవైన భుజమే కర్ణం (c)."
+            : "Identifying the longest side (hypotenuse, c) opposite the 90° angle.",
+          level: "foundational",
+          status: "unassessed",
+        },
+        {
+          id: "pre-sq",
+          concept: isTe ? "సంఖ్యల వర్గాలు" : "Squaring Side Lengths",
+          description: isTe
+            ? "భుజం పొడవును దానితోనే గుణించడం (a² = a × a)."
+            : "Understanding a² as the area of a square built on side a.",
+          level: "intermediate",
+          status: "unassessed",
+          dependsOn: ["pre-right"],
+        },
+        {
+          id: "target-pyth",
+          concept: isTe ? "a² + b² = c²" : "Applying a² + b² = c²",
+          description: isTe
+            ? "రెండు చిన్న భుజాల వర్గాల మొత్తం కర్ణం వర్గానికి సమానం."
+            : "Adding the squares of the two legs to find the hypotenuse square.",
+          level: "target",
+          status: "unassessed",
+          dependsOn: ["pre-sq"],
+        },
+      ],
+      knowledgeCheck: {
+        conceptId: "pre-right",
+        concept: isTe ? "లంబకోణ త్రిభుజం & కర్ణం" : "Right Angle & Hypotenuse",
+        question: isTe
+          ? "3 cm, 4 cm, 5 cm భుజాలు ఉన్న లంబకోణ త్రిభుజంలో కర్ణం (hypotenuse) ఏది?"
+          : "In a right triangle with sides 3 cm, 4 cm, and 5 cm, which side is the hypotenuse?",
+        options: isTe
+          ? ["3 cm", "4 cm", "5 cm", "ఇంకా ఖచ్చితంగా తెలియదు"]
+          : ["3 cm", "4 cm", "5 cm", "Not sure yet"],
+        whyAsked: isTe
+          ? "సూత్రంలో ఏ భుజాన్ని 'c' గా తీసుకోవాలో తెలుసుకోవడానికి కర్ణాన్ని గుర్తించడం ముఖ్యం."
+          : "Knowing which side is the hypotenuse ensures you put the right number on the 'c' side of a² + b² = c².",
+      },
+      gapAnalysis: {
+        status: "awaiting_evidence",
+        identifiedGap: null,
+        evidenceNote: isTe
+          ? "మీ జవాబు ఆధారంగా మాత్రమే లోపాన్ని గుర్తిస్తాము."
+          : "Waiting for your answer before evaluating understanding.",
+      },
+      missingConceptLesson: {
+        title: isTe ? "భుజాలపై చతురస్రాల వైశాల్యం" : "Squares Built on Triangle Sides",
+        simpleExplanation: isTe
+          ? "రెండు చిన్న భుజాలపై (3 మరియు 4) నిర్మించిన చతురస్రాల వైశాల్యాలు 9 + 16 = 25. ఇది కర్ణం (5) పై నిర్మించిన చతురస్ర వైశాల్యం 25 కు సరిగ్గా సమానం."
+          : "The area of the square on side 3 (9) plus the square on side 4 (16) equals 25 — the exact area of the square on side 5 (25).",
+        analogy: isTe
+          ? "రెండు చిన్న గదుల టైల్స్ కలిపితే పెద్ద గది టైల్స్‌కు సమానం అవుతాయి."
+          : "Two smaller square carpets of area 9 and 16 fit together to cover one large square carpet of area 25.",
+        keyTakeaway: isTe ? "a² + b² = c² (c ఎల్లప్పుడూ కర్ణం)." : "a² + b² = c², where c is always the longest side.",
+      },
+      originalQuestionSolution: {
+        stepByStep: isTe
+          ? [
+              "90° కోణానికి ఎదురుగా ఉన్న కర్ణం (c) గుర్తించండి.",
+              "రెండు చిన్న భుజాలు a, b ల వర్గాలు కనుగొని కూడండి: a² + b².",
+              "c విలువ కోసం √(a² + b²) వర్గమూలం తీసుకోండి.",
+            ]
+          : [
+              "Identify the two legs (a, b) meeting at 90° and the hypotenuse (c) opposite 90°.",
+              "Square both legs and add them: a² + b².",
+              "Take the square root of the sum to find c = √(a² + b²).",
+            ],
+        finalAnswer: "c = √(a² + b²)",
+        summary: isTe
+          ? "లంబకోణ త్రిభుజంలో ఏవైనా రెండు భుజాలు తెలిస్తే మూడవ భుజాన్ని కనుగొనవచ్చు."
+          : "Given any two sides of a right triangle, a² + b² = c² lets you find the third.",
+      },
+      practiceQuestion: {
+        id: "prac-pyth-1",
+        question: isTe
+          ? "ఒక లంబకోణ త్రిభుజంలో రెండు భుజాలు 6 cm మరియు 8 cm అయితే, కర్ణం పొడవు ఎంత?"
+          : "If the two shorter sides of a right triangle are 6 cm and 8 cm, what is the length of the hypotenuse?",
+        hint: isTe ? "6² + 8² = 36 + 64 = 100. 100 యొక్క వర్గమూలం ఎంత?" : "Compute 6² + 8² = 36 + 64 = 100, then take √100.",
+        expectedAnswer: "10",
+        difficulty: "easy",
+      },
+      spokenSummary: isTe
+        ? "పైథాగరస్ సిద్ధాంతాన్ని సులభంగా చూద్దాం. ముందుగా: 3, 4, 5 భుజాలు ఉన్న లంబకోణ త్రిభుజంలో కర్ణం ఏది?"
+        : "Let's break down the Pythagorean theorem. First, in a right triangle with sides 3, 4, and 5, which side is the hypotenuse?",
+    };
+  }
+
+  // Subject-aware fallback in demo mode (never ask generic meta-questions)
+  const isTe = language === "te";
+  const detectSubjectFallback = () => {
+    if (
+      q.includes("bond") ||
+      q.includes("atom") ||
+      q.includes("molecule") ||
+      q.includes("carbon") ||
+      q.includes("acid") ||
+      q.includes("base") ||
+      q.includes("chemical") ||
+      q.includes("electron") ||
+      q.includes("రసాయన") ||
+      q.includes("అణువు")
+    ) {
+      return {
+        subject: isTe ? "రసాయన శాస్త్రం (Chemistry)" : "Chemistry",
+        concept: isTe ? "పరమాణువు & ఎలక్ట్రాన్లు" : "Atoms & Valence Electrons",
+        question: isTe
+          ? "ఒక పరమాణువులో రసాయన బంధాలు ఏర్పడటానికి ఏ కణాలు కారణం అవుతాయి?"
+          : "Which subatomic particles in the outer shell of an atom take part in forming chemical bonds?",
+        options: isTe
+          ? ["ప్రోటాన్లు", "న్యూట్రాన్లు", "వేలెన్స్ ఎలక్ట్రాన్లు", "ఇంకా ఖచ్చితంగా తెలియదు"]
+          : ["Protons", "Neutrons", "Valence electrons", "Not sure yet"],
+        practiceQ: isTe
+          ? "ఒక కార్బన్ పరమాణువులో ఎన్ని వేలెన్స్ ఎలక్ట్రాన్లు ఉంటాయి?"
+          : "How many valence electrons does a carbon atom have in its outer shell?",
+        practiceAns: isTe ? "4" : "4",
+        practiceHint: isTe ? "కార్బన్ పరమాణు సంఖ్య 6 (2, 4)." : "Carbon has atomic number 6 (configuration 2, 4).",
+      };
+    }
+    if (
+      q.includes("force") ||
+      q.includes("newton") ||
+      q.includes("velocity") ||
+      q.includes("acceleration") ||
+      q.includes("electric") ||
+      q.includes("ohm") ||
+      q.includes("voltage") ||
+      q.includes("current") ||
+      q.includes("light") ||
+      q.includes("బలం") ||
+      q.includes("విద్యుత్")
+    ) {
+      return {
+        subject: isTe ? "భౌతిక శాస్త్రం (Physics)" : "Physics",
+        concept: isTe ? "ప్రాథమిక భౌతిక రాశులు" : "Basic Physical Quantities",
+        question: isTe
+          ? "ఒక వస్తువు యొక్క కదలికను లేదా వేగాన్ని మార్చడానికి దానిపై ఏమి ప్రయోగించాలి?"
+          : "What must act on a stationary object to start moving it or change its speed?",
+        options: isTe
+          ? ["ద్రవ్యరాశి మాత్రమే", "బలం (Force)", "ఉష్ణోగ్రత", "ఇంకా ఖచ్చితంగా తెలియదు"]
+          : ["Only mass", "An unbalanced force", "Only temperature", "Not sure yet"],
+        practiceQ: isTe
+          ? "SI విధానంలో బలానికి ప్రమాణం (unit) ఏమిటి?"
+          : "What is the SI unit of force?",
+        practiceAns: isTe ? "న్యూటన్ (N)" : "Newton (N)",
+        practiceHint: isTe ? "శాస్త్రవేత్త ఐజాక్ న్యూటన్ పేరు మీద ఉంటుంది." : "Named after Sir Isaac Newton.",
+      };
+    }
+    if (
+      q.includes("cell") ||
+      q.includes("dna") ||
+      q.includes("heart") ||
+      q.includes("respiration") ||
+      q.includes("blood") ||
+      q.includes("digest") ||
+      q.includes("జీవ") ||
+      q.includes("కణం")
+    ) {
+      return {
+        subject: isTe ? "జీవశాస్త్రం (Biology)" : "Biology",
+        concept: isTe ? "జీవుల ప్రాథమిక ప్రమాణం" : "Basic Unit of Life",
+        question: isTe
+          ? "అన్ని జీవుల శరీర నిర్మాణానికి మరియు పనితీరుకు మూలమైన అతి చిన్న ప్రమాణం ఏది?"
+          : "What is the basic structural and functional unit of all living organisms?",
+        options: isTe
+          ? ["కణజాలం (Tissue)", "కణం (Cell)", "అవయవం (Organ)", "ఇంకా ఖచ్చితంగా తెలియదు"]
+          : ["Tissue", "Cell", "Organ", "Not sure yet"],
+        practiceQ: isTe
+          ? "కణంలో శక్తిని ఉత్పత్తి చేసే భాగం ఏది?"
+          : "Which organelle inside a cell is known as the powerhouse of the cell?",
+        practiceAns: isTe ? "మైటోకాండ్రియా (Mitochondria)" : "Mitochondria",
+        practiceHint: isTe ? "ఇది ఆహారం నుండి శక్తిని విడుదల చేస్తుంది." : "It produces ATP energy during respiration.",
+      };
+    }
+    if (
+      q.includes("equation") ||
+      q.includes("algebra") ||
+      q.includes("solve") ||
+      q.includes("angle") ||
+      q.includes("area") ||
+      q.includes("percent") ||
+      q.includes("ratio") ||
+      q.includes("x") ||
+      q.includes("సమీకరణం") ||
+      q.includes("గణితం")
+    ) {
+      return {
+        subject: isTe ? "గణితం (Mathematics)" : "Mathematics",
+        concept: isTe ? "చరరాశి & ప్రాథమిక సమీకరణాలు" : "Variables & Basic Operations",
+        question: isTe
+          ? "2x + 4 = 10 అయితే, x విలువ ఎంత అవుతుంది?"
+          : "In a simple linear equation, if 2x + 4 = 10, what is the value of x?",
+        options: isTe
+          ? ["2", "3", "7", "ఇంకా ఖచ్చితంగా తెలియదు"]
+          : ["2", "3", "7", "Not sure yet"],
+        practiceQ: isTe
+          ? "3x = 15 అయితే, x విలువ ఎంత?"
+          : "Solve for x: 3x = 15",
+        practiceAns: "5",
+        practiceHint: isTe ? "రెండు వైపులా 3 తో భాగించండి." : "Divide both sides by 3.",
+      };
+    }
+    return {
+      subject: isTe ? "సాధారణ అభ్యసనం" : "Core Foundations",
+      concept: isTe ? "ప్రాథమిక భావన" : "Foundational Concept",
+      question: isTe
+        ? `"${question.slice(0, 50)}" అంశానికి ముందుగా: ఈ ప్రశ్నలో ప్రధానంగా ఏ అంశం గురించి చర్చిస్తున్నాము?`
+        : `Before diving into "${question.slice(0, 50)}", which foundational idea does this question build on?`,
+      options: isTe
+        ? ["ప్రాథమిక నిర్వచనం", "సూత్రం / నియమం", "నిజ జీవిత ఉదాహరణ", "ఇంకా ఖచ్చితంగా తెలియదు"]
+        : ["A basic definition", "A core rule or formula", "A real-world example", "Not sure yet"],
+      practiceQ: isTe
+        ? `"${question.slice(0, 45)}" కు ఒక చిన్న ఉదాహరణ చెప్పండి.`
+        : `Give one simple everyday example related to "${question.slice(0, 45)}".`,
+      practiceAns: isTe ? "ఏదైనా సరైన ప్రాథమిక ఉదాహరణ." : "Any clear foundational example.",
+      practiceHint: isTe ? "సరళమైన ఉదాహరణతో ఆలోచించండి." : "Start with the simplest case first.",
+    };
+  };
+
+  const fb = detectSubjectFallback();
+
   return {
     mode: "demo",
     language,
-    subject: language === "te" ? "సాధారణ విజ్ఞానం / గణితం" : "General Academics",
+    subject: fb.subject,
     topic: question.slice(0, 60),
     originalQuestion: question,
-    understandingQuestion:
-      language === "te"
-        ? `మీరు "${question}" గురించి మూల కారణాన్ని అర్థం చేసుకోవాలనుకుంటున్నారు.`
-        : `You are asking to understand the core concept behind: "${question}". (Note: Running in Demonstration Mode — add GEMINI_API_KEY in .env.local for live Gemini AI tutoring on any topic.)`,
+    understandingQuestion: isTe
+      ? `మీరు "${question}" గురించి మూల కారణాన్ని అర్థం చేసుకోవాలనుకుంటున్నారు.`
+      : `You are asking to understand the core concept behind: "${question}".`,
     prerequisites: [
       {
         id: "pre-def",
-        concept: language === "te" ? "మూల నిర్వచనాలు" : "Core Terms & Definitions",
-        description:
-          language === "te"
-            ? "ఈ ప్రశ్నలో ఉన్న ముఖ్యమైన పదాలను అర్థం చేసుకోవడం."
-            : "Understanding the key terms used in this question.",
+        concept: fb.concept,
+        description: isTe
+          ? "ఈ ప్రశ్నను అర్థం చేసుకోవడానికి అవసరమైన ప్రాథమిక భావన."
+          : "The foundational building block directly below your question.",
         level: "foundational",
         status: "unassessed",
       },
       {
         id: "pre-rel",
-        concept: language === "te" ? "కారణం & ఫలితం" : "Cause & Relationship",
-        description:
-          language === "te"
-            ? "ఒక మార్పు మరొకదానిని ఎలా ప్రభావితం చేస్తుందో చూడటం."
-            : "Connecting the foundational rule to the outcome in your question.",
+        concept: isTe ? "కారణం & ఫలితం" : "How the Concept Applies",
+        description: isTe
+          ? "ప్రాథమిక భావనను మీ ప్రశ్నకు అన్వయించడం."
+          : "Connecting the foundational rule to your specific question.",
         level: "intermediate",
         status: "unassessed",
         dependsOn: ["pre-def"],
       },
       {
         id: "target-gen",
-        concept: language === "te" ? "పూర్తి సమాధానం" : "Applying to Your Question",
-        description:
-          language === "te"
-            ? "నేర్చుకున్న భావనతో అసలు ప్రశ్నను పరిష్కరించడం."
-            : "Using the verified prerequisites to explain the target idea.",
+        concept: isTe ? "పూర్తి సమాధానం" : "Target Question Mastery",
+        description: isTe
+          ? "నేర్చుకున్న భావనతో అసలు ప్రశ్నను పరిష్కరించడం."
+          : "Using the verified prerequisite to answer your question.",
         level: "target",
         status: "unassessed",
         dependsOn: ["pre-rel"],
@@ -352,75 +707,61 @@ export function buildDemoTutorResponse(
     ],
     knowledgeCheck: {
       conceptId: "pre-def",
-      concept: language === "te" ? "మూల నిర్వచనాలు" : "Core Terms & Definitions",
-      question:
-        language === "te"
-          ? "మీకు ఇప్పటికే ఈ అంశం గురించి తెలిసిన ఒక ప్రధాన విషయాన్ని మీ స్వంత మాటల్లో చెప్పగలరా?"
-          : "In one short sentence, what do you already think causes this or what key term comes to mind first?",
-      whyAsked:
-        language === "te"
-          ? "మీ ప్రస్తుత అవగాహనను తెలుసుకుని, అక్కడి నుండే సులభంగా వివరించడానికి."
-          : "So Vidya Mitra can start from your actual prior knowledge instead of guessing.",
+      concept: fb.concept,
+      question: fb.question,
+      options: fb.options,
+      whyAsked: isTe
+        ? "మీ ప్రశ్నకు ముందుగా అవసరమైన ప్రాథమిక జ్ఞానాన్ని తనిఖీ చేయడానికి."
+        : "To check your basic foundational understanding in this subject before solving your question.",
     },
     gapAnalysis: {
       status: "awaiting_evidence",
       identifiedGap: null,
-      evidenceNote:
-        language === "te"
-          ? "డెమో మోడ్‌లో ఉంది. ప్రతి అంశానికి పూర్తి వ్యక్తిగతీకరించిన AI ట్యూటరింగ్ కోసం GEMINI_API_KEY సెట్ చేయండి."
-          : "Waiting for your response before evaluating understanding. (Demo Mode is active; configure GEMINI_API_KEY for live Gemini AI reasoning on custom topics.)",
+      evidenceNote: isTe
+        ? "మీ జవాబు ఆధారంగా మాత్రమే విద్యా మిత్ర లోపాన్ని గుర్తిస్తుంది."
+        : "Waiting for your response before evaluating understanding.",
     },
     missingConceptLesson: {
-      title: language === "te" ? "దశలవారీగా నేర్చుకోవడం" : "Building From First Principles",
-      simpleExplanation:
-        language === "te"
-          ? "కష్టమైన ప్రశ్నలను చిన్న భాగాలుగా విభజించి, ప్రతి దశను నిజ జీవిత ఉదాహరణలతో నేర్చుకుంటే శాశ్వతంగా గుర్తుంటుంది."
-          : "When a question feels tricky, the best step is breaking it into one simple definition, one everyday example, and one quick check. Connect Gemini AI via GEMINI_API_KEY for custom deep-dive lessons on any textbook question.",
-      analogy:
-        language === "te"
-          ? "పునాది బలంగా ఉంటే ఇల్లు బలంగా ఉంటుంది!"
-          : "Just like building a strong house, mastering the foundation makes advanced chapters easy.",
-      keyTakeaway:
-        language === "te"
-          ? "ముందుగా మూల కారణాన్ని అర్థం చేసుకోండి — ఆ తర్వాత అభ్యాసం చేయండి."
-          : "Try asking about derivatives (x²), fractions (1/2 + 1/3), or connect GEMINI_API_KEY for live answers on every AP SCERT topic.",
+      title: isTe ? `పునాది: ${fb.concept}` : `Foundation: ${fb.concept}`,
+      simpleExplanation: isTe
+        ? "కష్టమైన ప్రశ్నలను చిన్న భాగాలుగా విభజించి, ముందుగా ప్రాథమిక భావనను అర్థం చేసుకుంటే మిగిలినది చాలా సులభం అవుతుంది."
+        : "Breaking your question down to its foundational building block makes the main idea much clearer and easier to remember.",
+      analogy: isTe
+        ? "పునాది బలంగా ఉంటే ఇల్లు బలంగా ఉంటుంది!"
+        : "Just like building a strong house, mastering the basic step makes the harder step effortless.",
+      keyTakeaway: isTe
+        ? "ముందుగా ప్రాథమిక భావనను పరీక్షించుకోండి — ఆ తర్వాత అభ్యాసం చేయండి."
+        : "Verify the basic building block first, then build up to the full question.",
     },
     originalQuestionSolution: {
-      stepByStep:
-        language === "te"
-          ? [
-              "ప్రశ్నలోని ముఖ్యమైన పదాలను గుర్తించండి.",
-              "సంబంధిత ప్రాథమిక నియమాన్ని గుర్తు చేసుకోండి.",
-              "దశలవారీగా నిజ జీవిత ఉదాహరణతో సరిపోల్చండి.",
-            ]
-          : [
-              "Identify the key terms and given quantities in the question.",
-              "Recall the foundational rule or formula connecting those terms.",
-              "Apply the rule step by step and verify with a simple example.",
-            ],
-      finalAnswer:
-        language === "te"
-          ? "డెమో మోడ్: పూర్తి లైవ్ AI సమాధానం కోసం GEMINI_API_KEY అవసరం."
-          : "Demo Mode preview — connect GEMINI_API_KEY for a complete custom Gemini explanation.",
-      summary:
-        language === "te"
-          ? "మీ జవాబు ఆధారంగా మాత్రమే విద్యా మిత్ర అభ్యసన లోపాన్ని గుర్తిస్తుంది."
-          : "You can test the full diagnostic flow using the sample question 'Why is the derivative of x² equal to 2x?' or by adding your Gemini API key.",
+      stepByStep: isTe
+        ? [
+            "ప్రశ్నలోని ముఖ్యమైన పదాలను మరియు సబ్జెక్ట్ నియమాన్ని గుర్తించండి.",
+            "ప్రాథమిక భావనను (" + fb.concept + ") వర్తింపజేయండి.",
+            "దశలవారీగా అసలు ప్రశ్నకు సమాధానం రాబట్టండి.",
+          ]
+        : [
+            "Identify the key terms and subject rule in your question.",
+            `Apply the foundational concept (${fb.concept}) step by step.`,
+            "Verify the result with a simple concrete example.",
+          ],
+      finalAnswer: isTe
+        ? "ప్రాథమిక భావన స్పష్టమైన తర్వాత పూర్తి సమాధానం సులభంగా అర్థమవుతుంది."
+        : "Once the foundational concept is clear, the full solution follows directly.",
+      summary: isTe
+        ? "మీ జవాబు ఆధారంగా మాత్రమే విద్యా మిత్ర అభ్యసన లోపాన్ని గుర్తిస్తుంది."
+        : "Vidya Mitra diagnoses gaps only from your actual answer.",
     },
     practiceQuestion: {
       id: "prac-gen-1",
-      question:
-        language === "te"
-          ? "ఈ అంశాన్ని ఒక చిన్న తరగతి విద్యార్థికి 1–2 వాక్యాల్లో ఎలా వివరిస్తారు?"
-          : "How would you explain the main idea of your question to a younger student in 1–2 simple sentences?",
-      hint: "Use one everyday analogy instead of memorizing jargon.",
-      expectedAnswer: "Any clear explanation linking cause to effect in simple words.",
+      question: fb.practiceQ,
+      hint: fb.practiceHint,
+      expectedAnswer: fb.practiceAns,
       difficulty: "easy",
     },
-    spokenSummary:
-      language === "te"
-        ? "ఇది డెమోన్‌స్ట్రేషన్ మోడ్. మీ ప్రశ్నపై ముందుగా మీకు తెలిసిన ఒక చిన్న విషయాన్ని చెప్పండి."
-        : "You are viewing demonstration mode. Tell me in one short sentence what you already know about this question, or try the derivative of x squared example.",
+    spokenSummary: isTe
+      ? `ముందుగా మీ ప్రాథమిక అవగాహనను చూద్దాం: ${fb.question}`
+      : `First, let's check a basic foundational question in ${fb.subject}: ${fb.question}`,
   };
 }
 

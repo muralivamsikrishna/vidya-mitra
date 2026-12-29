@@ -22,7 +22,7 @@ export async function generatePracticeQuestion(input: {
 
   const langLabel = input.language === "te" ? "Telugu" : "English";
   const result = await generateGeminiJson<PracticeQuestion>({
-    systemInstruction: `Generate one clear, fair school-level practice question in ${langLabel} to reinforce understanding of the given topic. Return ONLY JSON.`,
+    systemInstruction: `Generate one clear, fair, concrete school-level practice question in ${langLabel} strictly in the SAME subject and topic as the student's original question. When difficulty is "easy", test the basic foundational concept supporting the original question. Return ONLY JSON.`,
     prompt: `Topic: "${input.topic}"
 Original question context: "${input.originalQuestion}"
 Difficulty: ${input.difficulty}
